@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tunejdec - Конвертер валют</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            padding: 30px;
+        }
+        /* Header Styles: Стили для шапки сайта */
+        .site-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+        }
+        
+        .site-title {
+            color: #333;
+            font-size: 3em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .site-subtitle {
+            color: #667eea;
+            font-size: 1.2em;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+        }
+        .nav {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .nav a {
+            display: inline-block;
+            padding: 10px 20px;
+            margin: 0 10px;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+        .nav a:hover {
+            background: #764ba2;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+            font-weight: 600;
+        }
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        input:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        button {
+            width: 100%;
+            padding: 15px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background: #764ba2;
+        }
+        .result {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            text-align: center;
+        }
+        .result h3 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+        .result-value {
+            font-size: 2em;
+            font-weight: 700;
+            color: #667eea;
+        }
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header: Шапка сайта с названием и навигацией -->
+        <header class="site-header">
+            <h1 class="site-title">💰 Tunejdec</h1>
+            <p class="site-subtitle">Currency Exchange</p>
+        </header>
+        
+        <!-- Navigation: Навигационное меню -->
+        <nav class="nav">
+            <a href="/">Курсы валют</a>
+            <a href="/converter">Конвертер</a>
+        </nav>
+        
+        {% if error %}
+        <div class="error">{{ error }}</div>
+        {% endif %}
+        
+        <form method="post" action="/convert">
+            <div class="form-group">
+                <label for="amount">Сумма:</label>
+                <input type="number" id="amount" name="amount" step="0.01" min="0" required 
+                       value="{{ amount if amount else '' }}">
+            </div>
+            
+            <div class="form-group">
+                <label for="from_currency">Из валюты:</label>
+                <select id="from_currency" name="from_currency" required>
+                    {% for code, data in rates.items() %}
+                    <option value="{{ code }}" {% if from_currency == code %}selected{% endif %}>
+                        {{ data.name }} ({{ code }})
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="to_currency">В валюту:</label>
+                <select id="to_currency" name="to_currency" required>
+                    {% for code, data in rates.items() %}
+                    <option value="{{ code }}" {% if to_currency == code %}selected{% endif %}>
+                        {{ data.name }} ({{ code }})
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+            
+            <button type="submit">Конвертировать</button>
+        </form>
+        
+        {% if result %}
+        <div class="result">
+            <h3>Результат:</h3>
+            <div class="result-value">
+                {{ amount }} {{ from_currency }} = {{ result }} {{ to_currency }}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
+

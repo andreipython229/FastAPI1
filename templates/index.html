@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tunejdec - Курсы валют</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            padding: 30px;
+        }
+        /* Header Styles: Стили для шапки сайта */
+        .site-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+        }
+        
+        .site-title {
+            color: #333;
+            font-size: 3em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .site-subtitle {
+            color: #667eea;
+            font-size: 1.2em;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+        }
+        .nav {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .nav a {
+            display: inline-block;
+            padding: 10px 20px;
+            margin: 0 10px;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+        .nav a:hover {
+            background: #764ba2;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background: #667eea;
+            color: white;
+            font-weight: 600;
+        }
+        tr:hover {
+            background: #f5f5f5;
+        }
+        .currency-name {
+            font-weight: 600;
+            color: #333;
+        }
+        .rate {
+            font-size: 1.2em;
+            font-weight: 600;
+        }
+        .buy {
+            color: #28a745;
+        }
+        .sell {
+            color: #dc3545;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header: Шапка сайта с названием и навигацией -->
+        <header class="site-header">
+            <h1 class="site-title">💰 Tunejdec</h1>
+            <p class="site-subtitle">Currency Exchange</p>
+        </header>
+        
+        <!-- Navigation: Навигационное меню -->
+        <nav class="nav">
+            <a href="/">Курсы валют</a>
+            <a href="/converter">Конвертер</a>
+        </nav>
+        
+        <h2 style="margin-bottom: 20px; color: #555;">Наличные курсы</h2>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Валюта</th>
+                    <th>Продать</th>
+                    <th>Купить</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for code, data in rates.items() %}
+                <tr>
+                    <td class="currency-name">{{ data.name }} ({{ code }})</td>
+                    <td class="rate sell">{{ data.sell }}</td>
+                    <td class="rate buy">{{ data.buy }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
+
